@@ -1,0 +1,8 @@
+# Never add images or videos: they can contain prompts, workflows and folder paths
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.zip

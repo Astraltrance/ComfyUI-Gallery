@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Only the gallery's own files may run, and nothing may be loaded from or sent to the internet -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ComfyUI Gallery</title>
+<meta name="description" content="Browse images made in ComfyUI together with the prompt and image size stored inside them. Images are read locally in your browser.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap">
+ <h1>ComfyUI Gallery</h1>
+ <button id="again" hidden></button>
+ <button id="forget" title="Stop remembering the folder and clear the gallery. Your files are not touched." hidden>Forget folder</button>
+ <label class="pick main">Choose folder<input type="file" id="folder" webkitdirectory multiple></label>
+ <label class="pick">Choose images<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple></label>
+</div></header>
+<div class="tools" id="tools" hidden><div class="wrap">
+ <input type="search" id="q" placeholder="Search prompt, file name or folder" aria-label="Search prompt, file name or folder">
+ <select id="folderPick" aria-label="Filter by folder"></select>
+ <select id="size" aria-label="Filter by image size"></select>
+ <select id="sort" aria-label="Sort order"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">File name</option></select>
+ <div class="seg" role="group" aria-label="View"><button id="asGrid" aria-pressed="true">Grid</button><button id="asList" aria-pressed="false">List</button></div>
+ <label class="zoom">Image width<input type="range" id="zoom" min="140" max="480" step="20" value="260"></label>
+</div></div>
+<main class="wrap">
+ <p id="status" role="status"></p>
+ <ul id="grid"></ul>
+ <table id="list" hidden><thead><tr>
+  <th class="c1 kImage"><span>Image</span></th>
+  <th class="kText"><span>Text prompt</span></th>
+ </tr></thead><tbody id="rows"></tbody></table>
+ <div class="empty" id="empty" hidden><p id="emptyText"></p><button id="clear">Clear search and filters</button></div>
+ <button id="more" hidden>Show more</button>
+</main>
+<div class="drop" id="drop" hidden>Drop images here</div>
+<dialog id="view" aria-label="Full-size image">
+ <div class="bar"><b id="vName"></b><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div>
+ <img id="big" alt="">
+ <div class="info"><div class="size" id="vSize"></div><p class="none" id="vDir"></p><p class="prompt" id="vPrompt"></p><div class="acts"><button id="vCopy">Copy prompt</button><button id="vCmp" class="cmp">Compare</button></div></div>
+</dialog>
+<div id="tray" role="region" aria-label="Images to compare" hidden><div class="wrap">
+ <div class="slot a" id="slotA"></div><div class="slot b" id="slotB"></div>
+ <p id="trayHint" role="status"></p>
+ <button id="trayClear">Clear</button><button id="trayGo" class="go">Compare images</button>
+</div></div>
+<dialog id="compare" aria-labelledby="cTitle">
+ <div class="bar"><h2 id="cTitle">Compare images</h2><button id="cClose">Close</button></div>
+ <p id="verdict"></p>
+ <div id="sides"></div>
+</dialog>
+<script src="metadata.js"></script>
+<script src="diff.js"></script>
+<script src="app.js"></script></body></html>
