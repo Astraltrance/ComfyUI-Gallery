@@ -76,9 +76,10 @@ const ComfyMeta = {
     }
   },
 
-  // Replaces matches in JSON text but leaves everything inside quotes alone
+  // Replaces matches in JSON text but leaves everything inside quotes alone. An unterminated string also
+  // counts as one match: otherwise a crafted file makes the search restart at every quote and freezes the page.
   outsideStrings(json, pattern, change) {
-    return json.replace(new RegExp(/"[^"\\]*(?:\\[^][^"\\]*)*"/.source + '|' + pattern.source, 'g'), m => m[0] === '"' ? m : change(m));
+    return json.replace(new RegExp(/"[^"\\]*(?:\\[^][^"\\]*)*(?:"|\\?$)/.source + '|' + pattern.source, 'g'), m => m[0] === '"' ? m : change(m));
   },
 
   hasInputs: n => !!n && !!n.inputs && typeof n.inputs === 'object',
